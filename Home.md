@@ -20,10 +20,44 @@ This section provides the basic steps to integrate and leverage the **Allow2 Par
 
 ### Step 1: Initialise the Library
 
-Before using any functions, set the device token (create one with (your free Allow2 Developer Account)[https://developer.allow2.com]). You should do this early in the program lifecycle, probably in your base setup or root view initialisation code.
+Before using any functions, set the device token (create one with (your **free Allow2 Developer Account**)[https://developer.allow2.com]). You should do this early in the program lifecycle, probably in your base setup or root view initialisation code.
 
 `
 Allow2.DeviceToken = "B0hNax6VCFi9vphu"; // change this to 
 `
 
 ### Step 2: 
+
+Somewhere in settings, provide the option to "Pair" the device/game with **Allow2**.
+This can only be done once, and can only be released by the parent account once paired.
+The pairing details are persisted in the player prefs, but there is a check that will lock up the game if a child tries to clear the player prefs, until the parent releases the device/app and re-pairs it.
+
+You can easily check if paired with **Allow2**:
+
+`
+if (Allow2.IsPaired) { ... }
+`
+
+If not paired, then you can provide an interface to allow pairing. The simplest way to let users pair **Allow2** is to provide a username(email) and a password field and have a "Pair" button.
+
+On clicking the "Pair" button:
+1. Disable the pairing button and show an indeterminate progress indicator.
+2. Call the "Pair" method on the Allow2 Library (and supply a callback for completion notification).
+`
+Allow2.Pair(
+            this,                                          // Allow2 needs a MonoBehaviour
+            "user supplied allow2 account email address",  // the user account
+            "user supplied password",                      // their password
+            "Name of your App or Game",                    // the name you want to appear in their Allow2 account
+            delegate (string err, Allow2CheckResult result)
+            {
+                remove_spinner();                          // stop the activity indicator
+                if (err != null) {
+                    // something went wrong, the pairing did not work for the reason in the string.
+                    show_error_to_user(err);
+                    reenable_pair_button();
+                    clear_password_field_and_set_focus();  // essentially up to you what makes sense for your app
+                    return;
+                }
+            });
+`
