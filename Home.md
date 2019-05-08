@@ -27,7 +27,7 @@ Before using any functions, set the device token (create one with (your **free A
     Allow2.DeviceToken = "B0hNax6VCFi9vphu"; 
 ```
 
-### Step 2: Pairing
+### Step 2a: Pairing by Login
 
 Somewhere in settings, provide the option to "Pair" the device/game with **Allow2**.
 This is usually only be done once, and can only be released by the parent account once paired (so if already paired - show "Paired with Allow2" and don't bother allowing the user to get to the pairing screen any more.
@@ -40,7 +40,7 @@ You can easily check if paired with **Allow2**:
 if (Allow2.IsPaired) { ... }
 ```
 
-If not paired, then you can provide an interface to allow pairing. The simplest way to let users pair **Allow2** is to provide a username(email) and a password field and have a "Pair" button.
+If not paired, then you can provide an interface to allow pairing. The first way to let users pair **Allow2** is to provide a username(email) and a password field and have a "Pair" button.
 
 On clicking the "Pair" button:
 1. Disable the pairing button and show an indeterminate progress indicator.
@@ -66,6 +66,11 @@ On clicking the "Pair" button:
 ```
 
 _NOTE: Allow2 also has options to connect via OAuth and QRCode, these functions will be implemented shortly in the Allow2Unity SDK_
+
+### Step 2b: Pairing by QRCode
+
+The alternate way for parents to Pair with Allow2 is to show them a QRCode and then wait for a pairing event.
+Although this is more convenient to the end user, you should always present both options, typically by showing the QRCode first, with an option to instead log in manually, and if they selects that option, 
 
 ### Step 3: Allocating/Selecting a Child
 
