@@ -22,10 +22,10 @@ This section provides the basic steps to integrate and leverage the **Allow2 Par
 
 Before using any functions, set the device token (create one with (your **free Allow2 Developer Account**)[https://developer.allow2.com]). You should do this early in the program lifecycle, probably in your base setup or root view initialisation code.
 
-    `
-    // change this to your specific device token from your Allow2 developer account.
-    Allow2.DeviceToken = "B0hNax6VCFi9vphu"; 
-    `
+`
+// change this to your specific device token from your Allow2 developer account.
+Allow2.DeviceToken = "B0hNax6VCFi9vphu"; 
+`
 
 ### Step 2: 
 
@@ -44,11 +44,9 @@ If not paired, then you can provide an interface to allow pairing. The simplest 
 On clicking the "Pair" button:
 1. Disable the pairing button and show an indeterminate progress indicator.
 2. Call the "Pair" method on the Allow2 Library (and supply a callback for completion notification).
-`
-Allow2.Pair(
 
+    Allow2.Pair(
             this,                                          // Allow2 needs a MonoBehaviour
-
             "user supplied allow2 account email address",  // the user account
             "user supplied password",                      // their password
             "Name of your App or Game",                    // the name you want to appear in their Allow2 account
@@ -63,6 +61,5 @@ Allow2.Pair(
                     return;
                 }
             });
-`
 
 ### Step 3:
