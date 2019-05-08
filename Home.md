@@ -4,11 +4,11 @@ Here you will find [Getting Started Guides](https://allow2.github.io/), [API Doc
 
 ## Why?
 
-Simple, you already try to get more users, so why not increase the pool? Provide **Parental Freedom™** and see even more parents happy to buy your games. Better still, get more parents recommending your game to even more parents.
+Simple, you already try to fish for more users (customers), so why not increase the size of the pool (ocean)? Provide **Parental Freedom™** in your game and see even more parents happy to buy. Better still, get more parents recommending your game to even more parents.
 
-Essentially, if you don't choose to add **Allow2**, then you are happy with less users and lower sales.
+Essentially, if you don't choose to add **Allow2**, then you are must be happy with less users and lower sales.
 
-Oh, and it's **completely free**.
+Oh, and by the way, it's **completely free**.
 
 
 ## Quick Start and Example
@@ -40,7 +40,7 @@ You can easily check if paired with **Allow2**:
 if (Allow2.IsPaired) { ... }
 ```
 
-If not paired, then you can provide an interface to allow pairing. The first way to let users pair **Allow2** is to provide a username(email) and a password field and have a "Pair" button.
+If not paired, then you can provide an interface to allow pairing. The first way to let users pair **Allow2** is to provide a username(email) and a password field and have a "Pair" button. (Optionally also provide a "name" field - see below)
 
 On clicking the "Pair" button:
 1. Disable the pairing button and show an indeterminate progress indicator.
@@ -51,7 +51,7 @@ On clicking the "Pair" button:
             this,                                          // Allow2 needs a MonoBehaviour
             "user supplied allow2 account email address",  // the user account
             "user supplied password",                      // their password
-            "Name of your App or Game",                    // the name you want to appear in their Allow2 account
+            "A Name",                                      // the name of this device or app
             delegate (string err, Allow2CheckResult result)
             {
                 remove_spinner();                          // stop the activity indicator
@@ -67,10 +67,65 @@ On clicking the "Pair" button:
 
 _NOTE: Allow2 also has options to connect via OAuth and QRCode, these functions will be implemented shortly in the Allow2Unity SDK_
 
+The **Name** is actually something for the parents to uniquely identify this particular game or device. A good option is to default this to the name off the device (if available) or just the name of your app, but it's even better to provide a field for users to change the name as well. They can do it on the **Allow2** Portal, but it's nice to let them name it prior to pairing to avoid the extra step.
+
 ### Step 2b: Pairing by QRCode
 
 The alternate way for parents to Pair with Allow2 is to show them a QRCode and then wait for a pairing event.
-Although this is more convenient to the end user, you should always present both options, typically by showing the QRCode first, with an option to instead log in manually, and if they selects that option, 
+Although this is more convenient to the end user, you should always present both options, typically by showing the QRCode first, with an option to instead log in manually, and if they selects that option, switching to the username/password option as in (2a) above.
+
+In any case, the "Name" field (if you provide one) should remain visible in both options.
+
+There are 2 steps to allow for QRCode pairing.
+
+1. Generate a QRCode and display it.
+
+Simply drop a texture image placeholder of a good size for a QRCode on your interface. Then, on displaying the interface, call the static Allow2.getQR method to retrieve a QRCode, you should also call the same static method to regenerate the QRCode if the user changes the name field (as it is embedded in the QR Code). We recommend doing that by using a "debounce" method, such as waiting for half a second to see if they have finished typing.
+
+```
+Allow2.GetQR(this, "Bob's iPhone", delegate (string err, Texture qrCode)
+{
+    Debug.Log("qrcode error: " + err);
+    if (qrCode != null) {
+        // display the qrCode in the texture image component
+    }
+});
+```
+
+2. Start the pairing process
+
+**Allow2** pairs by polling the Allow2 platform to see if this QRCode has been "seen". You start this by using **Allow2.StartPairing** static method. You usually do this the moment you present the pairing interface.
+This will continually poll the Allow2 platform and repeatedly call your callback to either tell you what is
+going wrong, or that it's been paired successfully.
+
+```
+Allow2.StartPairing(
+        this,         // Allow2 needs a MonoBehaviour
+        delegate (err, notUsed) {
+            if (err != null) {
+                // if there is an error, more information will be in the err string
+                // you should most likely present some feedback here to the user to let them
+                // know something is going wrong, otherwise they will think your game is broken
+                ShowAnError(err);
+                // just return after displaying the error, this routine will be called again repeatedly
+                // until we have paired, or you stop the pairing process.
+            }
+
+            // if there is no error, we have successfully paired
+            pairingView.dismiss(); // you can dismiss your pairing interface here
+                                   // and maybe show a success message.
+        });
+```
+
+3. Stop the pairing process
+
+If the user dismisses your pairing interface, they may do so without pairing, in this case you should call the static method **Allow2.StopPairing**. This stops the polling. If you don't call this, then the polling will basically run all the time, with no real benefit.
+
+```
+Allow2.StopPairing();
+```
+
+_Note: if you do get successfully paired (using either method) the sdk will automatically stop the pairing process for you._
 
 ### Step 3: Allocating/Selecting a Child
 
