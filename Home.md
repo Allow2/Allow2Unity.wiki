@@ -45,7 +45,9 @@ On clicking the "Pair" button:
 2. Call the "Pair" method on the Allow2 Library (and supply a callback for completion notification).
 `
 Allow2.Pair(
+
             this,                                          // Allow2 needs a MonoBehaviour
+
             "user supplied allow2 account email address",  // the user account
             "user supplied password",                      // their password
             "Name of your App or Game",                    // the name you want to appear in their Allow2 account
