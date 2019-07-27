@@ -1,2 +1,2 @@
-[Home.md]
-[Home.md]
+[[Home]]
+[[Home]]
