@@ -1,5 +1,6 @@
 # Additional Resources:
 
+* See the **Examples** folder included in the asset for specific component examples.
 * [Getting Started Guides](https://allow2.github.io/)
 * [API Documentation](https://github.com/Allow2/Allow2Unity/wiki/API-Documentation)
 
